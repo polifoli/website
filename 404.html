@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// The site has no page at this address. If it's two words, as in an invite link to a Collaborate session, the browser version in app/ opens it, and says so if they aren't right.
+var HOME = '/'; var path = location.pathname; if (path.indexOf(HOME) === 0) {
+  var words = path.slice(HOME.length).replace(/^collab\//i, '').replace(/%20|[-_.+]|\/$/g, '').toLowerCase();
+  if (/^[a-z]{6,12}$/.test(words)) { document.documentElement.hidden = true; location.replace(HOME + 'app/#' + words); }
+}
+</script>
+<title>Page not found · Polifoli</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/icon.svg"></head>
+<body>
+<header><img src="/icon.svg" alt=""><h1>Polifoli</h1></header>
+<p>There’s no page at this address. If somebody gave you an invite link, check how it’s spelled: it ends in two short words, such as “tigerdaisy”.</p>
+<p><a href="/">Go to the home page</a></p>
+</body></html>
