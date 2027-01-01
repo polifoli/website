@@ -1,1 +1,0 @@
-import{g as e,l as t}from"./host-BDsWFVYi.js";t();export{e as tell};
