@@ -31,7 +31,8 @@ Polifoli asks for the `openid`, `email`, `profile` and `https://www.googleapis.c
 
 This repository holds the app's public website, served by GitHub Pages:
 
-- `index.html`: the homepage
+- `index.html`: goes straight to `app/`
+- `about.html`: what Polifoli is, at https://polifoli.com/about
 - `privacy.html`: the privacy policy
 - `app/`: Polifoli in a browser
 - `404.html`: opens invite links, which are this address and two words
