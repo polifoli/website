@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
+if (location.protocol === 'http:' && location.hostname !== 'localhost') location.replace('https:' + location.href.slice(5)); // the browser version only works over https
 // The site has no page at this address. If it's two words, as in an invite link to a Collaborate session, the browser version in app/ opens it, and says so if they aren't right.
 var HOME = '/'; var path = location.pathname; if (path.indexOf(HOME) === 0) {
   var words = path.slice(HOME.length).replace(/^collab\//i, '').replace(/%20|[-_.+]|\/$/g, '').toLowerCase();

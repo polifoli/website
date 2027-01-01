@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
+if (location.protocol === 'http:' && location.hostname !== 'localhost') location.replace('https:' + location.href.slice(5)); // the browser version only works over https
 // Invite links are this address and two words (404.html sends those on). Older apps make ones with a code after the #. The browser version, in app/, opens both.
 function join() { if (/^#[0-9a-z-]{10,13}$/i.test(location.hash) || /^#join=/.test(location.hash)) { document.documentElement.hidden = true; location.replace('app/' + location.hash); } }
 addEventListener('hashchange', join); join();
