@@ -11,7 +11,7 @@ line.onmessage = ({ data: m }) => {
   if (m.pick && !done) show(m.pick);
 };
 let shown = false;
-function show({ token, app, types, many, origin }) {
+function show({ token, app, key, types, many, origin }) {
   if (shown) return; shown = true;
   const s = document.createElement('script'); s.src = 'https://apis.google.com/js/api.js';
   s.onerror = () => finish({ error: 'Google’s file picker couldn’t be loaded.' }, 'Google’s file picker couldn’t be loaded.');
@@ -22,6 +22,7 @@ function show({ token, app, types, many, origin }) {
       if (what === P.Action.PICKED) finish({ ids: r[P.Response.DOCUMENTS].map((d) => d[P.Document.ID]) }, 'Your files are in Polifoli.');
       else if (what === P.Action.CANCEL) finish({ ids: [] }, 'No files were added.');
     });
+    if (key) b.setDeveloperKey(key);
     if (many) b.enableFeature(P.Feature.MULTISELECT_ENABLED);
     say(''); b.build().setVisible(true);
   });
